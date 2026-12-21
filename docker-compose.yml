@@ -1,0 +1,8 @@
+services:
+  ciha-website:
+    build: .
+    image: ciha-website:latest
+    container_name: ciha-website
+    ports:
+      - "8090:80"
+    restart: unless-stopped
