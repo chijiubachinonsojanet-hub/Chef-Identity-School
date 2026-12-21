@@ -3,7 +3,6 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const EMAIL = 'chefidentityhospitalityacademy@gmail.com';
 
   /* ---------- Preloader ---------- */
   document.body.classList.add('is-loading');
@@ -18,7 +17,7 @@
   setTimeout(finishLoad, 4500); // safety net
 
   /* ---------- Year ---------- */
-  $('#year').textContent = new Date().getFullYear();
+  const yearEl = $('#year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ---------- Header: scrolled / hide on scroll down ---------- */
   const header = $('#header');
@@ -53,14 +52,14 @@
   const dots = $$('.hero__dots button');
   let current = 0, timer;
   const goTo = (i) => {
+    if (slides.length < 2) return;
     slides[current].classList.remove('is-active');
-    dots[current].classList.remove('is-active');
+    dots[current]?.classList.remove('is-active');
     current = (i + slides.length) % slides.length;
     slides[current].classList.add('is-active');
-    void dots[current].offsetWidth; // restart progress animation
-    dots[current].classList.add('is-active');
+    if (dots[current]) { void dots[current].offsetWidth; dots[current].classList.add('is-active'); } // restart progress animation
   };
-  const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => goTo(current + 1), 6000); };
+  const play = () => { clearInterval(timer); if (!reduce && slides.length > 1) timer = setInterval(() => goTo(current + 1), 6000); };
   dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); play(); }));
   play();
 
@@ -97,11 +96,7 @@
 
   /* ---------- Statement: scroll-lit words ---------- */
   const statement = $('[data-words]');
-  const highlights = ['business', 'intelligence,', 'innovation', 'excellence.', 'culinary', 'talent.'];
-  if (statement) {
-    statement.innerHTML = statement.textContent.trim().split(/\s+/)
-      .map(w => `<span class="w${highlights.includes(w) ? ' hl' : ''}">${w}</span>`).join(' ');
-  }
+  // Words are wrapped server-side (highlighted words come from *asterisks* in the back office)
   const words = statement ? $$('.w', statement) : [];
   const lightWords = () => {
     if (!statement) return;
@@ -251,11 +246,17 @@
     });
   }
 
-  /* ---------- WhatsApp line picker (both academy numbers) ---------- */
+  /* ---------- WhatsApp line picker (all academy WhatsApp numbers) ---------- */
   const waModal = $('#waModal');
-  const waLines = $$('.wa-line', waModal);
+  const waLines = waModal ? $$('.wa-line', waModal) : [];
   let waReturnFocus = null;
   function openWA(text, trigger) {
+    if (!waModal || !waLines.length) return false;
+    // Only one line? Go straight to it.
+    if (waLines.length === 1) {
+      window.open(`https://wa.me/${waLines[0].dataset.num}${text ? `?text=${encodeURIComponent(text)}` : ''}`, '_blank', 'noopener');
+      return true;
+    }
     waLines.forEach(a => {
       a.href = `https://wa.me/${a.dataset.num}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
     });
@@ -263,31 +264,37 @@
     waModal.hidden = false;
     requestAnimationFrame(() => waModal.classList.add('is-open'));
     waLines[0].focus();
+    return true;
   }
   function closeWA() {
-    if (waModal.hidden) return;
+    if (!waModal || waModal.hidden) return;
     waModal.classList.remove('is-open');
     setTimeout(() => { waModal.hidden = true; }, 350);
     waReturnFocus?.focus?.();
   }
   $$('[data-wa]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    openWA(a.dataset.wa, a);
+    if (openWA(a.dataset.wa, a)) e.preventDefault();
   }));
-  $('.wa-modal__close', waModal).addEventListener('click', closeWA);
-  waModal.addEventListener('click', e => { if (e.target === waModal) closeWA(); });
-  waLines.forEach(a => a.addEventListener('click', () => setTimeout(closeWA, 150)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWA(); });
+  if (waModal) {
+    $('.wa-modal__close', waModal).addEventListener('click', closeWA);
+    waModal.addEventListener('click', e => { if (e.target === waModal) closeWA(); });
+    waLines.forEach(a => a.addEventListener('click', () => setTimeout(closeWA, 150)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWA(); });
+  }
 
   /* ---------- Prefill interest from CTAs ---------- */
   const interest = $('#f-interest');
-  $$('[data-interest]').forEach(a => a.addEventListener('click', () => {
-    const v = a.dataset.interest;
-    if ([...interest.options].some(o => o.value === v)) interest.value = v;
-  }));
+  if (interest) {
+    $$('[data-interest]').forEach(a => a.addEventListener('click', () => {
+      const v = a.dataset.interest;
+      if ([...interest.options].some(o => o.value === v)) interest.value = v;
+    }));
+  }
 
   /* ---------- Enquiry form → WhatsApp / email ---------- */
   const form = $('#enquiryForm');
+  if (!form) return;
+  const EMAIL = form.dataset.email || '';
   const status = $('.form__status', form);
   const buildMessage = () => {
     const d = Object.fromEntries(new FormData(form));
@@ -309,11 +316,14 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!valid()) return;
-    openWA(buildMessage(), form.querySelector('[type="submit"]'));
-    status.textContent = 'Choose a WhatsApp line to send your message. Thank you for reaching out!';
+    if (openWA(buildMessage(), form.querySelector('[type="submit"]'))) {
+      status.textContent = waLines.length > 1 ? 'Choose a WhatsApp line to send your message. Thank you for reaching out!' : 'Opening WhatsApp… thank you for reaching out!';
+    } else {
+      status.textContent = 'WhatsApp is not available right now. Please call or email us.';
+    }
   });
-  $('#sendEmail').addEventListener('click', () => {
-    if (!valid()) return;
+  $('#sendEmail')?.addEventListener('click', () => {
+    if (!valid() || !EMAIL) return;
     const subject = `Website enquiry: ${interest.value}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildMessage())}`;
     status.textContent = 'Opening your email app…';

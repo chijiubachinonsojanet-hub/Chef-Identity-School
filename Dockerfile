@@ -1,15 +1,31 @@
-# Chef Identity Hospitality Academy (CIHA) website: static site served by nginx
-FROM nginx:1.27-alpine
+# Chef Identity Hospitality Academy (CIHA): website + back office
+FROM node:22-alpine
 
-# Custom server config (gzip, caching, security headers)
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+ENV NODE_ENV=production \
+    PORT=3000 \
+    DATA_DIR=/data
 
-# Site files
-COPY index.html /usr/share/nginx/html/
-COPY css/ /usr/share/nginx/html/css/
-COPY js/ /usr/share/nginx/html/js/
-COPY assets/ /usr/share/nginx/html/assets/
+WORKDIR /app
 
-EXPOSE 80
+# Install dependencies first (better layer caching)
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-fund --no-audit && npm cache clean --force
 
-HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1/ >/dev/null || exit 1
+# App source
+COPY server.js ./
+COPY lib/ ./lib/
+COPY content/ ./content/
+COPY views/ ./views/
+COPY public/ ./public/
+COPY admin/ ./admin/
+
+# Content, uploads, users and history live in a volume so they survive rebuilds
+RUN mkdir -p /data && chown -R node:node /data
+VOLUME ["/data"]
+
+USER node
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:3000/healthz >/dev/null || exit 1
+
+CMD ["node", "server.js"]

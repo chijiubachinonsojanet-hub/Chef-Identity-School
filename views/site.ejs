@@ -1,0 +1,591 @@
+<%
+  const L = h.list;
+  const site = c.site || {}, contact = c.contact || {};
+  const phones = L(contact.phones).filter(p => p && p.number);
+  const waPhones = phones.filter(p => p.whatsapp !== false);
+  const firstWa = waPhones[0] || phones[0];
+  const interests = L((c.contactSection || {}).interests);
+  const admissionInterest = interests[0] || '';
+  const sectionFor = { '#about': 'about', '#academics': 'academics', '#bootcamp': 'bootcamp', '#admissions': 'admissions', '#founder': 'founder', '#corporate': 'corporate', '#contact': 'contactSection', '#gallery': 'gallery' };
+  const navItems = L(c.nav).filter(n => n && n.label && (!sectionFor[n.href] || h.shown(c[sectionFor[n.href]])));
+  const waHref = (msg) => firstWa ? h.wa(firstWa.number, msg) : '#contact';
+%><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= site.seoTitle %></title>
+  <meta name="description" content="<%= site.seoDescription %>" />
+  <meta property="og:title" content="<%= site.seoTitle %>" />
+  <meta property="og:description" content="<%= site.seoDescription %>" />
+  <meta property="og:image" content="<%- h.src(site.logoFull) %>" />
+  <meta name="theme-color" content="#16130f" />
+  <link rel="icon" type="image/png" href="<%- h.src(site.logoMark) %>" />
+  <link rel="apple-touch-icon" href="<%- h.src(site.logoMark) %>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Manrope:wght@300;400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<% if (preview) { %>
+  <div class="preview-bar" role="status">Draft preview: visitors can't see these changes until you publish. <a href="/admin/">Back to the back office</a></div>
+<% } %>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <img class="preloader__logo" src="<%- h.src(site.logoFull) %>" alt="" width="935" height="830" />
+      <div class="preloader__bar"><i></i></div>
+    </div>
+  </div>
+
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="#top" class="brand" aria-label="<%= site.name %> (<%= site.shortName %>), home">
+        <img class="brand__mark" src="<%- h.src(site.logoMark) %>" alt="" width="600" height="530" />
+        <span class="brand__text">
+          <strong><%= site.brandLine1 %></strong>
+          <small><%= site.brandLine2 %></small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <% navItems.forEach(n => { %><a href="<%- h.href(n.href) %>"><%= n.label %></a>
+        <% }) %>
+      </nav>
+      <% if (site.headerCtaLabel) { %><a href="#contact" class="btn btn--primary btn--sm header__cta" data-interest="<%= admissionInterest %>"><%= site.headerCtaLabel %></a><% } %>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <% navItems.forEach((n, i) => { %><a href="<%- h.href(n.href) %>" style="transition-delay:<%= (0.25 + i * 0.05).toFixed(2) %>s"><i><%= h.pad2(i + 1) %></i><%= n.label %></a>
+      <% }) %>
+    </nav>
+    <div class="mobile-menu__foot">
+      <% phones.forEach(p => { %><a href="<%- h.tel(p.number) %>"><%= h.phonePretty(p.number) %></a>
+      <% }) %>
+    </div>
+  </div>
+
+  <main id="top">
+
+<% const hero = c.hero || {}; if (h.shown(hero)) { const slides = L(hero.slides).filter(s => h.src(s)); %>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__media" aria-hidden="true">
+        <% slides.forEach((s, i) => { %><div class="hero__slide<%= i === 0 ? ' is-active' : '' %>" style="background-image:url('<%- h.src(s) %>')"></div>
+        <% }) %>
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <% if (hero.eyebrow) { %><p class="eyebrow hero__eyebrow"><span class="dot"></span> <%= hero.eyebrow %></p><% } %>
+        <h1 class="hero__title">
+          <% L(hero.lines).forEach((line, i) => { %><span class="line"><span style="transition-delay:<%= (i * 0.1).toFixed(1) %>s"><%- h.t(line) %></span></span>
+          <% }) %>
+        </h1>
+        <% if (hero.lead) { %><p class="hero__lead"><%- h.t(hero.lead) %></p><% } %>
+        <div class="hero__actions">
+          <% if (hero.primaryLabel) { %><a href="<%- h.href(hero.primaryHref || '#academics') %>" class="btn btn--primary magnetic"><%= hero.primaryLabel %> <svg><use href="#arrow"/></svg></a><% } %>
+          <% if (hero.secondaryLabel) { %><a href="#contact" class="btn btn--ghost magnetic" data-interest="<%= admissionInterest %>"><%= hero.secondaryLabel %></a><% } %>
+        </div>
+      </div>
+
+      <% if (hero.sideText) { %><div class="hero__side" aria-hidden="true"><%= hero.sideText %></div><% } %>
+
+      <% if (slides.length > 1) { %>
+      <div class="hero__dots" role="tablist" aria-label="Hero images">
+        <% slides.forEach((s, i) => { %><button class="<%= i === 0 ? 'is-active' : '' %>" aria-label="Slide <%= i + 1 %>"></button><% }) %>
+      </div>
+      <% } %>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to content"><span>Scroll</span><i></i></a>
+    </section>
+<% } %>
+
+<% const mq = c.marquee || {}; if (h.shown(mq) && L(mq.items).length) { %>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <% [0, 1].forEach(() => { L(mq.items).forEach(item => { %><span><%= item %></span><b>✦</b><% }) }) %>
+      </div>
+    </div>
+<% } %>
+
+<% const st = c.statement || {}; if (h.shown(st)) { %>
+    <!-- ============ STATEMENT ============ -->
+    <section class="statement container" aria-label="<%= st.eyebrow || 'Our belief' %>">
+      <% if (st.eyebrow) { %><p class="eyebrow reveal"><%= st.eyebrow %></p><% } %>
+      <p class="statement__text" data-words><%- h.words(st.text) %></p>
+    </section>
+<% } %>
+
+<% const ab = c.about || {}; if (h.shown(ab)) { %>
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="container about__grid">
+        <div class="about__media">
+          <% if (h.src(ab.image1)) { %><figure class="about__img about__img--a reveal-img"><img src="<%- h.src(ab.image1) %>" alt="<%= ab.image1Alt %>" loading="lazy" /></figure><% } %>
+          <% if (h.src(ab.image2)) { %><figure class="about__img about__img--b reveal-img" data-parallax="-0.08"><img src="<%- h.src(ab.image2) %>" alt="<%= ab.image2Alt %>" loading="lazy" /></figure><% } %>
+          <div class="about__badge" data-parallax="0.12">
+            <svg viewBox="0 0 200 200" class="spin"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ"><%= ab.badgeText %></textPath></text></svg>
+            <img class="about__badge-logo" src="<%- h.src(site.logoMarkWhite) %>" alt="" width="600" height="530" />
+          </div>
+        </div>
+        <div class="about__copy">
+          <% if (ab.eyebrow) { %><p class="eyebrow reveal"><%= ab.eyebrow %></p><% } %>
+          <h2 class="h2 reveal"><%- h.t(ab.title) %></h2>
+          <%- h.paras(ab.body, 'class="reveal"') %>
+          <div class="vm">
+            <% if (ab.vision) { %><article class="vm__card reveal"><span class="vm__tag"><%= ab.visionTitle %></span><p><%- h.t(ab.vision) %></p></article><% } %>
+            <% if (ab.mission) { %><article class="vm__card reveal"><span class="vm__tag"><%= ab.missionTitle %></span><p><%- h.t(ab.mission) %></p></article><% } %>
+          </div>
+        </div>
+      </div>
+    </section>
+<% } %>
+
+<% const stats = c.stats || {}; if (h.shown(stats) && L(stats.items).length) { %>
+    <!-- ============ STATS ============ -->
+    <section class="stats" aria-label="At a glance">
+      <div class="container stats__grid">
+        <% L(stats.items).forEach(s => { %>
+        <div class="stat reveal"><strong><span data-count="<%= Number(s.value) || 0 %>">0</span><%= s.suffix %></strong><span><%= s.label %></span></div>
+        <% }) %>
+      </div>
+    </section>
+<% } %>
+
+<% const vals = c.values || {}; if (h.shown(vals)) { %>
+    <!-- ============ VALUES ============ -->
+    <section class="values section">
+      <div class="container">
+        <div class="section-head">
+          <% if (vals.eyebrow) { %><p class="eyebrow reveal"><%= vals.eyebrow %></p><% } %>
+          <h2 class="h2 reveal"><%- h.t(vals.title) %></h2>
+        </div>
+        <ol class="values__list<%= L(vals.items).length % 4 === 3 ? ' values__list--span' : '' %>">
+          <% L(vals.items).forEach((v, i) => { %><li class="reveal"><i><%= h.pad2(i + 1) %></i><h3><%= v.title %></h3><p><%- h.t(v.text) %></p></li>
+          <% }) %>
+        </ol>
+      </div>
+    </section>
+<% } %>
+
+<% const ac = c.academics || {}; if (h.shown(ac)) { const schools = L(ac.schools); %>
+    <!-- ============ ACADEMICS ============ -->
+    <section class="academics section" id="academics">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <% if (ac.eyebrow) { %><p class="eyebrow reveal"><%= ac.eyebrow %></p><% } %>
+            <h2 class="h2 reveal"><%- h.t(ac.title) %></h2>
+          </div>
+          <% if (ac.intro) { %><p class="reveal"><%- h.t(ac.intro) %></p><% } %>
+        </div>
+
+        <div class="schools" data-tabs>
+          <div class="schools__tabs" role="tablist" aria-label="Schools">
+            <% schools.forEach((s, i) => { const letter = String.fromCharCode(65 + i); %>
+            <button role="tab" class="<%= i === 0 ? 'is-active' : '' %>" aria-selected="<%= i === 0 %>" aria-controls="school-<%= i %>" id="tab-<%= i %>"<%- i ? ' tabindex="-1"' : '' %>><i><%= letter %></i><span><%= s.tabLabel || s.title %></span></button>
+            <% }) %>
+          </div>
+
+          <div class="schools__panels">
+            <% schools.forEach((s, i) => { %>
+            <article class="panel<%= i === 0 ? ' is-active' : '' %>" role="tabpanel" id="school-<%= i %>" aria-labelledby="tab-<%= i %>"<%- i ? ' hidden' : '' %>>
+              <div class="panel__img"><% if (h.src(s.image)) { %><img src="<%- h.src(s.image) %>" alt="<%= s.imageAlt %>" loading="lazy" /><% } %></div>
+              <div class="panel__body">
+                <h3><%= s.title %></h3>
+                <% if (s.intro) { %><p><%- h.t(s.intro) %></p><% } %>
+                <% if (L(s.cuisines).length) { %>
+                <div class="cuisines">
+                  <% L(s.cuisines).forEach((cu, j) => { %>
+                  <details<%- j === 0 ? ' open' : '' %>>
+                    <summary><%= cu.name %> <span>+</span></summary>
+                    <ul><% L(cu.items).forEach(it => { %><li><%= it %></li><% }) %></ul>
+                  </details>
+                  <% }) %>
+                </div>
+                <% } %>
+                <% if (L(s.features).length) { %>
+                <ul class="feature-list">
+                  <% L(s.features).forEach(f => { %><li><b><%= f.title %></b><%- h.t(f.text) %></li><% }) %>
+                </ul>
+                <% } %>
+                <% if (L(s.chips).length) { %>
+                <ul class="chips"><% L(s.chips).forEach(ch => { %><li><%= ch %></li><% }) %></ul>
+                <% } %>
+              </div>
+            </article>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+<% } %>
+
+<% const bc = c.bootcamp || {}; if (h.shown(bc)) { %>
+    <!-- ============ BOOTCAMP ============ -->
+    <section class="bootcamp" id="bootcamp">
+      <div class="bootcamp__glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="bootcamp__top">
+          <div>
+            <% if (bc.badge) { %><p class="eyebrow eyebrow--light reveal"><span class="dot dot--live"></span> <%= bc.badge %></p><% } %>
+            <h2 class="bootcamp__title reveal"><%- h.tbr(bc.title) %></h2>
+            <% if (bc.tagline) { %><p class="bootcamp__tag reveal"><%= bc.tagline %></p><% } %>
+          </div>
+          <% if (bc.price) { %>
+          <div class="price reveal">
+            <span><%= bc.priceLabel %></span>
+            <strong><%= bc.price %></strong>
+            <small><%= bc.priceNote %></small>
+          </div>
+          <% } %>
+        </div>
+
+        <% if (bc.lead) { %><p class="bootcamp__lead reveal"><%- h.t(bc.lead).replace(/<em>/g, '<b>').replace(/<\/em>/g, '</b>') %></p><% } %>
+
+        <% if (L(bc.modules).length) { %>
+        <div class="modules">
+          <% L(bc.modules).forEach((m, i) => { %>
+          <article class="module reveal">
+            <% if (h.src(m.image)) { %><figure><img src="<%- h.src(m.image) %>" alt="" loading="lazy" /></figure><% } %>
+            <i><%= h.pad2(i + 1) %></i><h3><%= m.title %></h3><p><%- h.t(m.text) %></p>
+          </article>
+          <% }) %>
+        </div>
+        <% } %>
+
+        <% if (L(bc.perks).length) { %>
+        <div class="perks">
+          <% L(bc.perks).forEach(p => { %><div class="perk reveal"><b><%= p.title %></b><span><%- h.t(p.text) %></span></div>
+          <% }) %>
+        </div>
+        <% } %>
+
+        <div class="bootcamp__cta reveal">
+          <% if (contact.address) { %>
+          <div class="bootcamp__venue">
+            <span><%= bc.venueLabel %></span>
+            <%= contact.address %>
+          </div>
+          <% } %>
+          <% if (phones.length) { %>
+          <div class="bootcamp__venue">
+            <span>Call / WhatsApp</span>
+            <% phones.forEach((p, i) => { %><%- i ? ' · ' : '' %><a href="<%- h.tel(p.number) %>"><%= h.phonePretty(p.number) %></a><% }) %>
+          </div>
+          <% } %>
+          <% if (bc.ctaLabel) { %><a class="btn btn--primary magnetic" href="<%- waHref(bc.whatsappMessage) %>" target="_blank" rel="noopener" data-wa="<%= bc.whatsappMessage %>"><svg><use href="#wa"/></svg> <%= bc.ctaLabel %></a><% } %>
+        </div>
+      </div>
+    </section>
+<% } %>
+
+<% const gal = c.gallery || {}; if (h.shown(gal) && L(gal.items).length) { %>
+    <!-- ============ GALLERY (horizontal) ============ -->
+    <section class="hscroll" id="gallery" aria-label="<%= gal.eyebrow %>">
+      <div class="hscroll__sticky">
+        <div class="hscroll__head container">
+          <% if (gal.eyebrow) { %><p class="eyebrow"><%= gal.eyebrow %></p><% } %>
+          <h2 class="h2"><%- h.t(gal.title) %></h2>
+        </div>
+        <div class="hscroll__track">
+          <% L(gal.items).filter(g => h.src(g.image)).forEach(g => { %>
+          <figure class="shot<%= g.shape === 'tall' ? ' shot--tall' : g.shape === 'wide' ? ' shot--wide' : '' %>"><img src="<%- h.src(g.image) %>" alt="<%= g.alt || g.caption %>" loading="lazy" /><% if (g.caption) { %><figcaption><%= g.caption %></figcaption><% } %></figure>
+          <% }) %>
+        </div>
+        <div class="hscroll__progress"><i></i></div>
+      </div>
+    </section>
+<% } %>
+
+<% const why = c.why || {}; if (h.shown(why)) { %>
+    <!-- ============ WHY ============ -->
+    <section class="why section">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <% if (why.eyebrow) { %><p class="eyebrow reveal"><%= why.eyebrow %></p><% } %>
+            <h2 class="h2 reveal"><%- h.t(why.title) %></h2>
+          </div>
+          <% if (why.intro) { %><p class="reveal"><%- h.t(why.intro) %></p><% } %>
+        </div>
+        <div class="why__grid">
+          <% L(why.items).forEach(w => { %><div class="why__item reveal"><span class="why__ico">◆</span><h3><%= w.title %></h3><p><%- h.t(w.text) %></p></div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+<% } %>
+
+<% const adm = c.admissions || {}; if (h.shown(adm)) { %>
+    <!-- ============ ADMISSIONS ============ -->
+    <section class="admissions section" id="admissions">
+      <div class="container">
+        <div class="section-head">
+          <% if (adm.eyebrow) { %><p class="eyebrow reveal"><%= adm.eyebrow %></p><% } %>
+          <h2 class="h2 reveal"><%- h.t(adm.title) %></h2>
+        </div>
+
+        <div class="adm__grid">
+          <div class="adm__who reveal">
+            <% if (L(adm.who).length) { %>
+            <h3><%= adm.whoTitle %></h3>
+            <ul class="chips chips--light"><% L(adm.who).forEach(w => { %><li><%= w %></li><% }) %></ul>
+            <% } %>
+            <% if (L(adm.formats).length) { %>
+            <h3 class="mt"><%= adm.formatsTitle %></h3>
+            <ul class="formats"><% L(adm.formats).forEach(f => { %><li><%= f %></li><% }) %></ul>
+            <% } %>
+            <% if (adm.note) { %><p class="note"><%= adm.note %></p><% } %>
+          </div>
+
+          <ol class="steps">
+            <% L(adm.steps).forEach((s, i) => { %><li class="reveal"><i><%= i + 1 %></i><div><h4><%= s.title %></h4><p><%- h.t(s.text) %></p></div></li>
+            <% }) %>
+          </ol>
+        </div>
+      </div>
+    </section>
+<% } %>
+
+<% const fo = c.founder || {}; if (h.shown(fo)) { %>
+    <!-- ============ FOUNDER ============ -->
+    <section class="founder" id="founder">
+      <div class="container founder__grid">
+        <figure class="founder__portrait reveal-img">
+          <% if (h.src(fo.image)) { %><img src="<%- h.src(fo.image) %>" alt="<%= fo.imageAlt %>" loading="lazy" /><% } %>
+          <figcaption><b><%= fo.name %></b> <%= fo.role %></figcaption>
+        </figure>
+        <div class="founder__copy">
+          <% if (fo.eyebrow) { %><p class="eyebrow eyebrow--light reveal"><%= fo.eyebrow %></p><% } %>
+          <% if (fo.quote) { %><blockquote class="founder__quote reveal"><%- h.t(fo.quote) %></blockquote><% } %>
+          <div class="founder__body"><%- h.paras(fo.body, 'class="reveal"') %></div>
+          <div class="founder__sign reveal">
+            <span class="script"><%= fo.signature %></span>
+            <small><%= fo.signatureCaption %></small>
+          </div>
+        </div>
+      </div>
+    </section>
+<% } %>
+
+<% const cm = c.community || {}; if (h.shown(cm)) { %>
+    <!-- ============ COMMUNITY ============ -->
+    <section class="community section">
+      <div class="container community__grid">
+        <div class="community__col reveal">
+          <p class="eyebrow"><%= cm.facultyEyebrow %></p>
+          <h2 class="h3"><%- h.t(cm.facultyTitle) %></h2>
+          <p><%- h.t(cm.facultyText) %></p>
+          <ul class="roles"><% L(cm.facultyItems).forEach(r => { %><li><%= r %></li><% }) %></ul>
+        </div>
+        <div class="community__col reveal">
+          <p class="eyebrow"><%= cm.studentsEyebrow %></p>
+          <h2 class="h3"><%- h.t(cm.studentsTitle) %></h2>
+          <p><%- h.t(cm.studentsText) %></p>
+          <ul class="roles"><% L(cm.studentsItems).forEach(r => { %><li><%= r %></li><% }) %></ul>
+        </div>
+      </div>
+    </section>
+<% } %>
+
+<% const co = c.corporate || {}; if (h.shown(co)) { %>
+    <!-- ============ CORPORATE ============ -->
+    <section class="corporate section" id="corporate">
+      <div class="container">
+        <div class="corporate__hero">
+          <div class="corporate__img reveal-img"><% if (h.src(co.image)) { %><img src="<%- h.src(co.image) %>" alt="<%= co.imageAlt %>" loading="lazy" /><% } %></div>
+          <div class="corporate__intro">
+            <% if (co.eyebrow) { %><p class="eyebrow reveal"><%= co.eyebrow %></p><% } %>
+            <h2 class="h2 reveal"><%- h.t(co.title) %></h2>
+            <% if (co.intro) { %><p class="reveal"><%- h.t(co.intro) %></p><% } %>
+            <% if (co.ctaLabel) { %><a href="#contact" class="btn btn--dark magnetic reveal" data-interest="<%= co.ctaInterest %>"><%= co.ctaLabel %> <svg><use href="#arrow"/></svg></a><% } %>
+          </div>
+        </div>
+        <div class="services">
+          <% L(co.services).forEach((s, i) => { %><div class="service reveal"><span><%= h.pad2(i + 1) %></span><%= s %></div>
+          <% }) %>
+        </div>
+        <% if (L(co.partners).length) { %>
+        <div class="partners reveal">
+          <span><%= co.partnersLabel %></span>
+          <p><% L(co.partners).forEach((p, i) => { %><%- i ? ' <b>·</b> ' : '' %><%= p %><% }) %></p>
+        </div>
+        <% } %>
+      </div>
+    </section>
+<% } %>
+
+<% const hub = c.hub || {}; if (h.shown(hub)) { %>
+    <!-- ============ KNOWLEDGE HUB ============ -->
+    <section class="hub section">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <% if (hub.eyebrow) { %><p class="eyebrow reveal"><%= hub.eyebrow %></p><% } %>
+            <h2 class="h2 reveal"><%- h.t(hub.title) %></h2>
+          </div>
+          <% if (hub.intro) { %><p class="reveal"><%- h.t(hub.intro) %></p><% } %>
+        </div>
+        <div class="hub__grid">
+          <% if (hub.featureTitle) { %>
+          <a href="<%- h.href(hub.featureLink || '#') %>" class="hub__card hub__card--feature reveal">
+            <% if (h.src(hub.featureImage)) { %><img src="<%- h.src(hub.featureImage) %>" alt="" loading="lazy" /><% } %>
+            <div><% if (hub.featureTag) { %><span class="tag"><%= hub.featureTag %></span><% } %><h3><%= hub.featureTitle %></h3><p><%- h.t(hub.featureText) %></p><em><%= hub.featureLinkLabel %> <svg><use href="#arrow"/></svg></em></div>
+          </a>
+          <% } %>
+          <% L(hub.cards).forEach(card => { %>
+          <div class="hub__card reveal">
+            <% if (card.tag) { %><span class="tag"><%= card.tag %></span><% } %>
+            <h3><%= card.title %></h3>
+            <p><%- h.t(card.text) %></p>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+<% } %>
+
+<% const band = c.band || {}; if (h.shown(band)) { %>
+    <!-- ============ CTA BAND ============ -->
+    <section class="band">
+      <% if (h.src(band.image)) { %><div class="band__bg" style="background-image:url('<%- h.src(band.image) %>')" data-parallax-bg></div><% } %>
+      <div class="container band__inner">
+        <h2 class="band__title reveal"><%- h.t(band.title) %></h2>
+        <div class="band__actions reveal">
+          <% if (band.primaryLabel) { %><a href="#contact" class="btn btn--primary magnetic" data-interest="<%= admissionInterest %>"><%= band.primaryLabel %> <svg><use href="#arrow"/></svg></a><% } %>
+          <% if (band.whatsappLabel && firstWa) { %><a href="<%- waHref(contact.whatsappDefaultMessage) %>" target="_blank" rel="noopener" class="btn btn--ghost magnetic" data-wa="<%= contact.whatsappDefaultMessage %>"><svg><use href="#wa"/></svg> <%= band.whatsappLabel %></a><% } %>
+        </div>
+        <% if (phones.length) { %>
+        <p class="band__phones reveal"><%= band.phonesIntro %> <% phones.forEach((p, i) => { %><%- i ? '<b>·</b> ' : '' %><a href="<%- h.tel(p.number) %>"><%= h.phonePretty(p.number) %></a> <% }) %></p>
+        <% } %>
+      </div>
+    </section>
+<% } %>
+
+<% const cs = c.contactSection || {}; if (h.shown(cs)) { %>
+    <!-- ============ CONTACT ============ -->
+    <section class="contact section" id="contact">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <% if (cs.eyebrow) { %><p class="eyebrow reveal"><%= cs.eyebrow %></p><% } %>
+          <h2 class="h2 reveal"><%- h.t(cs.title) %></h2>
+          <ul class="contact__list">
+            <% if (phones.length) { %><li class="reveal"><span>Call / WhatsApp</span><% phones.forEach(p => { %><a href="<%- h.tel(p.number) %>"><%= h.phonePretty(p.number) %></a><% }) %></li><% } %>
+            <% if (contact.email) { %><li class="reveal"><span>Email</span><a href="mailto:<%= contact.email %>"><%= contact.email %></a></li><% } %>
+            <% if (contact.address) { %><li class="reveal"><span><%= bc.venueLabel || 'Address' %></span><a href="<%- h.href(contact.mapsUrl || '#') %>" target="_blank" rel="noopener"><%= contact.address %></a></li><% } %>
+            <% if (contact.instagram || contact.tiktok) { %><li class="reveal"><span>Follow <%= contact.socialHandle %></span><% if (contact.instagram) { %><a href="<%- h.href(contact.instagram) %>" target="_blank" rel="noopener">Instagram</a><% } %><% if (contact.tiktok) { %><a href="<%- h.href(contact.tiktok) %>" target="_blank" rel="noopener">TikTok</a><% } %></li><% } %>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="enquiryForm" novalidate data-email="<%= contact.email %>">
+          <h3><%= cs.formTitle %></h3>
+          <p class="form__sub"><%= cs.formSub %></p>
+          <div class="field">
+            <input id="f-name" name="name" type="text" placeholder=" " required autocomplete="name" />
+            <label for="f-name">Full name</label>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" />
+              <label for="f-phone">Phone</label>
+            </div>
+            <div class="field">
+              <input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" />
+              <label for="f-email">Email</label>
+            </div>
+          </div>
+          <div class="field field--select">
+            <select id="f-interest" name="interest">
+              <% interests.forEach(i => { %><option><%= i %></option><% }) %>
+            </select>
+            <label for="f-interest">I'm interested in</label>
+          </div>
+          <div class="field">
+            <textarea id="f-msg" name="message" rows="4" placeholder=" "></textarea>
+            <label for="f-msg">Message</label>
+          </div>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary magnetic"><svg><use href="#wa"/></svg> Send via WhatsApp</button>
+            <% if (contact.email) { %><button type="button" class="btn btn--line" id="sendEmail">Send by email</button><% } %>
+          </div>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+<% } %>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <% const ft = c.footer || {}; %>
+  <footer class="footer">
+    <% if (ft.bigText) { %><div class="footer__big" aria-hidden="true"><%= ft.bigText %></div><% } %>
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="footer__logo" aria-label="<%= site.name %> (<%= site.shortName %>), back to top">
+          <img src="<%- h.src(site.logoFull) %>" alt="<%= site.name %> logo" width="935" height="830" loading="lazy" />
+        </a>
+        <p><%- h.t(ft.about) %></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <% navItems.forEach(n => { %><a href="<%- h.href(n.href) %>"><%= n.label %></a><% }) %>
+      </div>
+      <div>
+        <h4><%= ft.policiesTitle %></h4>
+        <% L(ft.policies).forEach(p => { %><span><%= p %></span><% }) %>
+        <% if (ft.policiesNote) { %><small class="muted"><%= ft.policiesNote %></small><% } %>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <% phones.forEach(p => { %><a href="<%- h.tel(p.number) %>"><%= h.phonePretty(p.number) %></a><% }) %>
+        <% if (contact.email) { %><a href="mailto:<%= contact.email %>">Email the academy</a><% } %>
+        <% if (firstWa) { %><a href="<%- waHref(contact.whatsappDefaultMessage) %>" target="_blank" rel="noopener" data-wa="<%= contact.whatsappDefaultMessage %>">WhatsApp</a><% } %>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <%= year %> <%= ft.copyright %></span>
+      <a href="#top" class="totop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <% if (firstWa) { %>
+  <a class="wa-float" href="<%- waHref(contact.whatsappDefaultMessage) %>" target="_blank" rel="noopener" data-wa="<%= contact.whatsappDefaultMessage %>" aria-label="<%= contact.whatsappModalTitle %>"><svg><use href="#wa"/></svg></a>
+
+  <!-- WhatsApp line picker -->
+  <div class="wa-modal" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle" hidden>
+    <div class="wa-modal__card">
+      <button class="wa-modal__close" type="button" aria-label="Close">✕</button>
+      <img class="wa-modal__logo" src="<%- h.src(site.logoMark) %>" alt="" width="600" height="530" />
+      <h3 id="waTitle"><%= contact.whatsappModalTitle %></h3>
+      <p><%= contact.whatsappModalText %></p>
+      <% waPhones.forEach(p => { %>
+      <a class="wa-line" data-num="<%= h.phoneDigits(p.number) %>" href="<%- h.wa(p.number) %>" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span><b><%= h.phonePretty(p.number) %></b><small><%= p.label %></small></span><i>→</i></a>
+      <% }) %>
+      <% if (phones.length) { %><p class="wa-modal__call">Prefer a call? <% phones.forEach((p, i) => { %><%- i ? ' · ' : '' %><a href="<%- h.tel(p.number) %>"><%= h.phonePretty(p.number) %></a><% }) %></p><% } %>
+    </div>
+  </div>
+  <% } %>
+
+  <div class="cursor" aria-hidden="true"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+{
+  "site": {
+    "name": "Chef Identity Hospitality Academy",
+    "shortName": "CIHA",
+    "tagline": "Education Beyond Seasoning",
+    "brandLine1": "Chef Identity",
+    "brandLine2": "Hospitality Academy",
+    "seoTitle": "Chef Identity Hospitality Academy (CIHA) | Education Beyond Seasoning",
+    "seoDescription": "Chef Identity Hospitality Academy (CIHA), Port Harcourt: food business education, culinary arts, hospitality management, research and professional development.",
+    "logoFull": "assets/img/logo-full.png",
+    "logoMark": "assets/img/logo-mark.png",
+    "logoMarkWhite": "assets/img/logo-mark-white.png",
+    "headerCtaLabel": "Apply now"
+  },
+  "contact": {
+    "phones": [
+      { "number": "07078865478", "label": "Line 1", "whatsapp": true },
+      { "number": "09035156508", "label": "Line 2", "whatsapp": true }
+    ],
+    "email": "chefidentityhospitalityacademy@gmail.com",
+    "address": "20A Circular Road, Elekahia Housing Estate, Port Harcourt, Rivers State",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=20A+Circular+Road+Elekahia+Housing+Estate+Port+Harcourt",
+    "socialHandle": "@CIHAcademy",
+    "instagram": "https://www.instagram.com/CIHAcademy",
+    "tiktok": "https://www.tiktok.com/@CIHAcademy",
+    "whatsappDefaultMessage": "Hello CIHA, I'd like to make an enquiry.",
+    "whatsappModalTitle": "Chat with CIHA on WhatsApp",
+    "whatsappModalText": "Both lines reach the academy. Pick one:"
+  },
+  "nav": [
+    { "label": "About", "href": "#about" },
+    { "label": "Academics", "href": "#academics" },
+    { "label": "Bootcamp", "href": "#bootcamp" },
+    { "label": "Admissions", "href": "#admissions" },
+    { "label": "Founder", "href": "#founder" },
+    { "label": "Corporate", "href": "#corporate" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+  "hero": {
+    "visible": true,
+    "eyebrow": "Port Harcourt · Rivers State · Nigeria",
+    "lines": ["Building the future", "of *food business,*", "culinary arts &", "hospitality."],
+    "lead": "We bridge the gap between culinary creativity and sustainable business practice, so your skills in the kitchen become a career, a brand and an enterprise.",
+    "primaryLabel": "Explore our programmes",
+    "primaryHref": "#academics",
+    "secondaryLabel": "Apply for admission",
+    "sideText": "Education Beyond Seasoning — CIHA",
+    "slides": [
+      "assets/img/chef-teaching.jpg",
+      "assets/img/studio-camera.jpg",
+      "assets/img/chef-at-stove.jpg",
+      "assets/img/class-mise-en-place.jpg"
+    ]
+  },
+  "marquee": {
+    "visible": true,
+    "items": ["Nigerian Cuisine", "Continental", "Intercontinental", "Food Costing & Pricing", "Menu Engineering", "Restaurant Management", "Food Entrepreneurship", "Research & Innovation"]
+  },
+  "statement": {
+    "visible": true,
+    "eyebrow": "Our belief",
+    "text": "The future of the food industry depends on more than *culinary talent.* It requires technical knowledge, *business intelligence,* creativity, financial management, *innovation* and professional *excellence.*"
+  },
+  "about": {
+    "visible": true,
+    "eyebrow": "About CIHA",
+    "title": "Where culinary excellence meets *business intelligence.*",
+    "body": "Chef Identity Hospitality Academy is an educational institution focused on food business education, culinary arts, hospitality management and professional development.\nAcross the industry, many talented people can prepare excellent meals but lack the technical, financial and managerial knowledge to turn those skills into sustainable careers and businesses. CIHA was established to close that gap.",
+    "image1": "assets/img/dish-ofe-swallow.jpg",
+    "image1Alt": "A vegetable soup served with a yellow swallow on a black plate",
+    "image2": "assets/img/class-mise-en-place-2.jpg",
+    "image2Alt": "Fresh peppers, tomatoes, rice and spices prepared for a jollof class",
+    "badgeText": "EDUCATION · BEYOND · SEASONING · CIHA · ",
+    "visionTitle": "Vision",
+    "vision": "To become a leading centre of excellence in food business, culinary arts and hospitality education, developing knowledgeable, innovative and industry-ready professionals who contribute meaningfully to the global food and hospitality industry.",
+    "missionTitle": "Mission",
+    "mission": "To provide accessible, relevant and industry-driven education that equips individuals and businesses with the knowledge, practical competencies, entrepreneurial skills and professional values required to excel."
+  },
+  "stats": {
+    "visible": true,
+    "items": [
+      { "value": 4, "suffix": "", "label": "Schools of study" },
+      { "value": 3, "suffix": "", "label": "Cuisine traditions" },
+      { "value": 8, "suffix": "", "label": "Week fast-track bootcamp" },
+      { "value": 100, "suffix": "%", "label": "Hands-on practicals" }
+    ]
+  },
+  "values": {
+    "visible": true,
+    "eyebrow": "Core values",
+    "title": "Seven ingredients in *everything we teach.*",
+    "items": [
+      { "title": "Excellence", "text": "Maintaining high standards in education and professional practice." },
+      { "title": "Integrity", "text": "Promoting honesty, transparency and accountability." },
+      { "title": "Innovation", "text": "Encouraging creativity, research and new industry solutions." },
+      { "title": "Professionalism", "text": "Developing competence, discipline and responsibility." },
+      { "title": "Entrepreneurship", "text": "Equipping individuals to identify and maximise business opportunities." },
+      { "title": "Creativity", "text": "Promoting originality in culinary and business practice." },
+      { "title": "Continuous learning", "text": "Encouraging lifelong education and professional development." }
+    ]
+  },
+  "academics": {
+    "visible": true,
+    "eyebrow": "Schools & academic programmes",
+    "title": "Four schools. *One complete chef.*",
+    "intro": "From the stove to the balance sheet to the dining room, each school builds a different part of a successful food and hospitality professional.",
+    "schools": [
+      {
+        "tabLabel": "Culinary Arts & Professional Development",
+        "title": "School of Culinary Arts & Professional Development",
+        "intro": "Professional cooking is more than following recipes. It is ingredients, methods, flavour development, presentation, kitchen organisation, food safety, menu planning and culinary innovation.",
+        "image": "assets/img/dish-vegetable-soup.jpg",
+        "imageAlt": "A rich Nigerian vegetable soup with assorted meat beside a swallow",
+        "cuisines": [
+          { "name": "Nigerian Cuisine", "items": ["Nigerian soups & traditional delicacies", "Rice dishes & local specialities", "Stews & sauces", "Traditional swallow preparations", "Regional Nigerian cuisine", "Indigenous ingredients & applications", "Contemporary Nigerian presentation", "Recipe development & standardisation"] },
+          { "name": "Continental Cuisine", "items": ["Continental breakfast", "Soups & appetisers", "Pasta & rice preparations", "Meat, poultry & seafood cookery", "Sauces & accompaniments", "Vegetable preparations", "Main course development", "Plating & food presentation"] },
+          { "name": "Intercontinental Cuisine", "items": ["International food cultures", "Asian-inspired cuisine", "American culinary preparations", "Middle Eastern cuisine", "International rice & pasta", "Global appetisers & mains", "International sauces & condiments", "Fusion cuisine & food innovation"] }
+        ],
+        "features": [],
+        "chips": []
+      },
+      {
+        "tabLabel": "Food Business & Entrepreneurship",
+        "title": "School of Food Business & Entrepreneurship",
+        "intro": "Excellent meals don't automatically become a successful business. Food entrepreneurs need to understand costing, pricing, profit, customers, marketing and strategy.",
+        "image": "assets/img/class-ingredients.jpg",
+        "imageAlt": "Measured spices, bay leaves, sauces and peppers ready for a class",
+        "cuisines": [],
+        "features": [
+          { "title": "Food costing & pricing", "text": "Calculate production costs, set selling prices and manage profitability." },
+          { "title": "Food business management", "text": "Business planning, operations, resource allocation and sustainable growth." },
+          { "title": "Recipe standardisation", "text": "Commercially viable, consistent and scalable food products." },
+          { "title": "Food business marketing", "text": "Brand positioning, digital marketing and promotional planning." },
+          { "title": "Customer acquisition & retention", "text": "Win new customers and build repeat patronage." },
+          { "title": "Food entrepreneurship", "text": "Turn ideas into structured commercial ventures." }
+        ],
+        "chips": []
+      },
+      {
+        "tabLabel": "Hospitality & Restaurant Management",
+        "title": "School of Hospitality & Restaurant Management",
+        "intro": "The operational, managerial and customer-service skills needed to run successful hospitality establishments.",
+        "image": "assets/img/chef-at-stove.jpg",
+        "imageAlt": "A chef instructor explaining a technique at the stove",
+        "cuisines": [],
+        "features": [
+          { "title": "Restaurant setup & operations", "text": "Business models, operational planning and kitchen workflow." },
+          { "title": "Menu development & engineering", "text": "Planning, pricing, positioning and menu performance analysis." },
+          { "title": "Restaurant marketing", "text": "Branding, promotion and market positioning." },
+          { "title": "Hospitality operations", "text": "Service delivery, standards and organisational efficiency." },
+          { "title": "Customer service & experience", "text": "Service quality, complaint management and relationships." },
+          { "title": "Restaurant staff training", "text": "Teamwork, communication and professional conduct." }
+        ],
+        "chips": []
+      },
+      {
+        "tabLabel": "Research, Innovation & Professional Development",
+        "title": "School of Research, Innovation & Professional Development",
+        "intro": "Knowledge creation, industry analysis, culinary experimentation and continuous professional learning that move the food and hospitality industry forward.",
+        "image": "assets/img/studio-camera.jpg",
+        "imageAlt": "A camera filming a cooking lesson in the CIHA studio kitchen",
+        "cuisines": [],
+        "features": [],
+        "chips": ["Culinary research & experimentation", "Food industry trends & analysis", "Recipe innovation & product development", "Food business research", "Hospitality industry studies", "Educational publications", "Professional development", "Industry knowledge sharing"]
+      }
+    ]
+  },
+  "bootcamp": {
+    "visible": true,
+    "badge": "Now enrolling · Limited kitchen slots",
+    "title": "8-Week Physical\n*Culinary & Food Business*\nBootcamp",
+    "tagline": "Cook like a pro. Sell like a brand.",
+    "priceLabel": "Tuition",
+    "price": "₦150,000",
+    "priceNote": "8 weeks · 100% physical",
+    "lead": "Forget watching recipes online. Step into a real commercial kitchen in *Port Harcourt* for 8 weeks of hands-on, in-person practicals. Master high-demand dishes across three cuisines and learn the business blueprint that turns kitchen skills into steady income.",
+    "modules": [
+      { "title": "African Cuisine", "text": "Rich indigenous soups, swallows, party jollof, native rice and local delicacies.", "image": "assets/img/dish-ofe-swallow.jpg" },
+      { "title": "Continental Cuisine", "text": "Signature pastas, creamy sauces, grilled steaks, roasts and European classics.", "image": "assets/img/class-mise-en-place.jpg" },
+      { "title": "Intercontinental Cuisine", "text": "Stir-fries, global rice dishes, shawarma, grills and modern fusion platters.", "image": "assets/img/class-ingredients.jpg" },
+      { "title": "Food Entrepreneurship", "text": "Menu costing, profit pricing, portion control, packaging, food photography and getting paying customers.", "image": "assets/img/studio-camera.jpg" }
+    ],
+    "perks": [
+      { "title": "100% physical & practical", "text": "Real kitchen workstations, live prep and plating." },
+      { "title": "Fast-track format", "text": "8 weeks from beginner to confident commercial cook." },
+      { "title": "Business-ready", "text": "Graduate with a certificate plus real pricing and launch templates." }
+    ],
+    "venueLabel": "Training kitchen",
+    "ctaLabel": "Secure your kitchen slot",
+    "whatsappMessage": "Hello CIHA, I'd like to secure a slot in the 8-Week Physical Culinary & Food Business Bootcamp."
+  },
+  "gallery": {
+    "visible": true,
+    "eyebrow": "Inside the kitchen",
+    "title": "Real ingredients. Real stations. *Real skill.*",
+    "items": [
+      { "image": "assets/img/chef-teaching.jpg", "caption": "Live instruction", "alt": "Chef instructor teaching at a cooking station", "shape": "tall" },
+      { "image": "assets/img/class-mise-en-place.jpg", "caption": "Mise en place", "alt": "Mise en place for a jollof rice lesson", "shape": "wide" },
+      { "image": "assets/img/dish-vegetable-soup.jpg", "caption": "Indigenous soups", "alt": "Finished vegetable soup with swallow", "shape": "normal" },
+      { "image": "assets/img/chef-at-stove.jpg", "caption": "Technique first", "alt": "Chef demonstrating at the stove", "shape": "tall" },
+      { "image": "assets/img/class-ingredients.jpg", "caption": "Precise measurement", "alt": "Measured spices and sauces", "shape": "normal" },
+      { "image": "assets/img/studio-camera.jpg", "caption": "Food media & content", "alt": "Filming a lesson in the studio kitchen", "shape": "wide" },
+      { "image": "assets/img/dish-ofe-swallow.jpg", "caption": "Presentation", "alt": "Plated soup and swallow", "shape": "normal" },
+      { "image": "assets/img/class-mise-en-place-2.jpg", "caption": "Prepared to cook", "alt": "Ingredients laid out for class", "shape": "tall" }
+    ]
+  },
+  "why": {
+    "visible": true,
+    "eyebrow": "Why choose CIHA",
+    "title": "Every student arrives with *a different ambition.*",
+    "intro": "Some want to become professional chefs, some want to start food businesses, and others want to grow an existing business or build a hospitality career. We design for all of them.",
+    "items": [
+      { "title": "Industry-relevant content", "text": "Built around what today's food and hospitality market actually demands." },
+      { "title": "Practical & structured", "text": "Theory, demonstration and hands-on practice, in that order." },
+      { "title": "Business-focused", "text": "Culinary education that always comes back to profit and sustainability." },
+      { "title": "Professional development", "text": "Opportunities to keep growing long after your first course." },
+      { "title": "Entrepreneurship & innovation", "text": "Spot opportunities and turn ideas into ventures." },
+      { "title": "A culture of growth", "text": "A learning environment that encourages continuous improvement." }
+    ]
+  },
+  "admissions": {
+    "visible": true,
+    "eyebrow": "Admissions & enrolment",
+    "title": "Begin your professional journey *with CIHA.*",
+    "whoTitle": "Who can apply?",
+    "who": ["Aspiring professional chefs", "Existing culinary professionals", "Food business owners", "Aspiring food entrepreneurs", "Restaurant & hospitality workers", "Career changers into food & hospitality", "Professionals upgrading industry knowledge"],
+    "formatsTitle": "Learning formats",
+    "formats": ["Online learning", "Virtual instructor-led classes", "Physical practical training", "Workshops & professional sessions", "Hybrid arrangements"],
+    "note": "Available formats depend on the specific programme and intake.",
+    "steps": [
+      { "title": "Explore", "text": "Browse the available programmes." },
+      { "title": "Select", "text": "Choose your preferred course." },
+      { "title": "Apply", "text": "Complete the official application form." },
+      { "title": "Submit", "text": "Provide the required information." },
+      { "title": "Receive", "text": "Get your admission and registration instructions." },
+      { "title": "Register", "text": "Complete the registration process." },
+      { "title": "Commence", "text": "Step into the kitchen and begin your programme." }
+    ]
+  },
+  "founder": {
+    "visible": true,
+    "eyebrow": "A message from our founder",
+    "image": "assets/img/founder.jpg",
+    "imageAlt": "Jessica Godwin (Chef Jessy), founder of CIHA",
+    "name": "Jessica Godwin",
+    "role": "Founder, CIHA",
+    "quote": "“The industry needs more than talented cooks. It needs *business-minded chefs*, innovative food entrepreneurs and professionals who understand the value of excellence.”",
+    "body": "The food and hospitality industry is filled with opportunities, but opportunities alone are not enough. People need the right knowledge, practical skills, business understanding and professional guidance to turn their abilities into sustainable careers and successful enterprises.\nMy vision for Chef Identity Hospitality Academy rests on the belief that culinary talent should be supported by business intelligence, professional competence, creativity and continuous learning. That is why CIHA provides education that goes beyond the preparation of food.\nAs we grow, our commitment remains to education, innovation, professional development and the advancement of the food and hospitality industry. Welcome to Chef Identity Hospitality Academy.",
+    "signature": "Chef Jessy",
+    "signatureCaption": "Jessica Godwin · Founder, CIHA"
+  },
+  "community": {
+    "visible": true,
+    "facultyEyebrow": "Faculty & academic team",
+    "facultyTitle": "The people behind the learning experience",
+    "facultyText": "Quality education needs dedicated academic leadership, competent instructors, effective administration and continuous curriculum development.",
+    "facultyItems": ["Founder & institutional leadership", "Academic leadership", "Culinary instructors", "Culinary researchers", "Academic researchers", "Student affairs personnel", "Programme coordinators", "Administrative personnel"],
+    "studentsEyebrow": "Students & alumni",
+    "studentsTitle": "Supporting students beyond the classroom",
+    "studentsText": "We encourage students to build professional relationships, join learning activities, demonstrate their skills and apply their knowledge in real-world situations.",
+    "studentsItems": ["Registration & records", "Student orientation", "Communication & announcements", "Academic support coordination", "Student welfare & engagement", "Conduct & discipline", "Feedback & complaints", "Alumni records & engagement"]
+  },
+  "corporate": {
+    "visible": true,
+    "eyebrow": "Corporate training & partnerships",
+    "title": "Building better food & *hospitality businesses.*",
+    "intro": "Training and consultancy for restaurants, hotels, food businesses, hospitality establishments and organisations across the food value chain, to strengthen operating systems, workforce capability and commercial performance.",
+    "image": "assets/img/chef-teaching.jpg",
+    "imageAlt": "Chef instructor leading a training session",
+    "ctaLabel": "Partner with us",
+    "ctaInterest": "Corporate training / partnership",
+    "services": ["Corporate culinary training", "Restaurant staff development", "Food costing & pricing consultancy", "Menu development & engineering", "Restaurant setup & operations", "Food business marketing & positioning", "Customer acquisition strategies", "Recipe development & standardisation", "Hospitality training", "Organisational capacity building"],
+    "partnersLabel": "We partner with",
+    "partners": ["Restaurants & hotels", "Food production companies", "Hospitality establishments", "Food brands & manufacturers", "Educational institutions", "Industry professionals"]
+  },
+  "hub": {
+    "visible": true,
+    "eyebrow": "Research, news & events",
+    "title": "The CIHA *knowledge kitchen.*",
+    "intro": "A culture of research, learning and innovation, and one central place for academy announcements.",
+    "featureTag": "Admissions",
+    "featureTitle": "Enrolment open: 8-Week Physical Culinary & Food Business Bootcamp",
+    "featureText": "Limited kitchen slots in Port Harcourt. Secure yours today.",
+    "featureImage": "assets/img/class-mise-en-place.jpg",
+    "featureLink": "#bootcamp",
+    "featureLinkLabel": "Read more",
+    "cards": [
+      { "tag": "Research & publications", "title": "Culinary research, food business insights & industry reports", "text": "Articles, educational guides, student research projects and recipe innovation. Coming soon." },
+      { "tag": "Events", "title": "Workshops, graduations & academy activities", "text": "Training updates, student showcases, industry partnerships and media features. Coming soon." }
+    ]
+  },
+  "band": {
+    "visible": true,
+    "title": "Your identity in the kitchen *starts here.*",
+    "image": "assets/img/dish-vegetable-soup.jpg",
+    "primaryLabel": "Apply for admission",
+    "whatsappLabel": "Chat on WhatsApp",
+    "phonesIntro": "Call or WhatsApp"
+  },
+  "contactSection": {
+    "visible": true,
+    "eyebrow": "Contact us",
+    "title": "Let's talk about *your next course.*",
+    "formTitle": "Send an enquiry",
+    "formSub": "We'll open WhatsApp with your message ready to send.",
+    "interests": ["Admission enquiry", "8-Week Physical Bootcamp", "Culinary Arts programmes", "Food Business & Entrepreneurship", "Hospitality & Restaurant Management", "Corporate training / partnership", "Other"]
+  },
+  "footer": {
+    "bigText": "Education Beyond Seasoning",
+    "about": "A professional education and development institution for food business, culinary arts and hospitality. Port Harcourt, Rivers State, Nigeria.",
+    "policiesTitle": "Policies",
+    "policies": ["Student handbook", "Admission & registration", "Tuition & refund policy", "Code of conduct", "Certificate verification", "Privacy policy"],
+    "policiesNote": "Documents published once approved",
+    "copyright": "Chef Identity Hospitality Academy (CIHA). All rights reserved."
+  }
+}

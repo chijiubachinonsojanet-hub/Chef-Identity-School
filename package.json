@@ -1,0 +1,20 @@
+{
+  "name": "ciha-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Chef Identity Hospitality Academy (CIHA) website with editable back office",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  }
+}

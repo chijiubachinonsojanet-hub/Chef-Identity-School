@@ -1,7 +1,12 @@
+.git
+.gitignore
+.dockerignore
 Dockerfile
 docker-compose.yml
-.dockerignore
-.git
+node_modules
+data
 *.md
-assets/img/logo-original.jpg
-assets/img/bootcamp-flyer.jpg
+public/assets/img/logo-original.jpg
+public/assets/img/bootcamp-flyer.jpg
+.env
+.env.*
