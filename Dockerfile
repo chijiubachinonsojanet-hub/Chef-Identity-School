@@ -1,4 +1,8 @@
 # Chef Identity Hospitality Academy (CIHA): website + back office
+# Long-running container (Docker / Railway / any Node host). Storage:
+#  - default: files in the /data volume (content, history, uploads, activity)
+#  - with SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY + BLOB_READ_WRITE_TOKEN set:
+#    Supabase + Vercel Blob, exactly like the Vercel deployment.
 FROM node:22-alpine
 
 ENV NODE_ENV=production \
@@ -12,14 +16,15 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-fund --no-audit && npm cache clean --force
 
 # App source
-COPY server.js ./
+COPY app.js server.js ./
 COPY lib/ ./lib/
 COPY content/ ./content/
 COPY views/ ./views/
 COPY public/ ./public/
 COPY admin/ ./admin/
+COPY scripts/migrate.js ./scripts/migrate.js
 
-# Content, uploads, users and history live in a volume so they survive rebuilds
+# File-storage data lives in a volume so it survives rebuilds
 RUN mkdir -p /data && chown -R node:node /data
 VOLUME ["/data"]
 

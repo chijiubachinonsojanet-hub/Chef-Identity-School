@@ -10,7 +10,12 @@ services:
       # (git-ignored). Min 10 characters, letters and numbers. Change it + restart to reset.
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       # Set to "true" when the site is served over HTTPS (e.g. behind ngrok or a real host)
-      SECURE_COOKIES: "false"
+      SECURE_COOKIES: ${SECURE_COOKIES:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      # Optional cloud storage (same as Vercel). Leave empty to keep data in the volume below.
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      BLOB_READ_WRITE_TOKEN: ${BLOB_READ_WRITE_TOKEN:-}
     volumes:
       - ciha-data:/data
     restart: unless-stopped

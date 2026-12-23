@@ -10,3 +10,9 @@ public/assets/img/logo-original.jpg
 public/assets/img/bootcamp-flyer.jpg
 .env
 .env.*
+.vercel
+vercel.json
+api
+test
+supabase
+admin/src
