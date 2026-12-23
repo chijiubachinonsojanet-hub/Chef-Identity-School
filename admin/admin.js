@@ -87,6 +87,8 @@
 
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const initials = (s) => String(s || '?').split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  /** Image path as stored in content -> URL: bundled/local paths are site-relative, uploads may be absolute (Vercel Blob). */
+  const imgUrl = (p) => { const v = String(p || '').replace(/"/g, ''); return /^https:\/\//i.test(v) ? v : '/' + v.replace(/^\//, ''); };
   const fmtSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
   function ago(iso) {
     if (!iso) return '—';
@@ -158,7 +160,7 @@
   const state = {
     user: null, configured: true, configError: null, schema: null, sections: [],
     content: null, draftMeta: {}, published: {}, hasUnpublished: false,
-    dirty: false, saving: false, media: null,
+    dirty: false, saving: false, media: null, mediaMode: 'disk',
   };
   const openItems = new WeakSet();
 
@@ -575,7 +577,7 @@
     const paint = (v) => {
       const isLogo = /logo/i.test(v || '');
       thumb.classList.toggle('is-contain', isLogo);
-      thumb.style.backgroundImage = v ? `url("/${String(v).replace(/^\//, '').replace(/"/g, '')}")` : '';
+      thumb.style.backgroundImage = v ? `url("${imgUrl(v)}")` : '';
       thumb.textContent = v ? '' : 'No image';
       code.textContent = v || 'No image selected';
     };
@@ -672,12 +674,58 @@
   /* =========================================================
      Media library
      ========================================================= */
+  const UPLOAD_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  const UPLOAD_MAX = 8 * 1024 * 1024;
+  let blobClient = null;
+  function loadBlobClient() {
+    if (window.CIHABlob) return Promise.resolve(window.CIHABlob);
+    if (!blobClient) {
+      blobClient = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = '/admin/vendor/blob-client.js';
+        s.onload = () => (window.CIHABlob ? resolve(window.CIHABlob) : reject(new Error('The upload component failed to load.')));
+        s.onerror = () => { blobClient = null; reject(new Error('The upload component failed to load.')); };
+        document.head.append(s);
+      });
+    }
+    return blobClient;
+  }
+
+  /* Cloud hosting: each image goes straight from the browser to Vercel Blob with a
+     one-file token from the server (which fixes its name, type and 8 MB limit),
+     then the server checks the stored file and adds it to the library. */
+  async function uploadToBlob(files) {
+    if (files.length > 10) throw new Error('Upload at most 10 images at a time.');
+    for (const f of files) {
+      if (!UPLOAD_TYPES.includes(f.type)) throw new Error('Only JPG, PNG, WEBP or GIF images are allowed.');
+      if (f.size > UPLOAD_MAX) throw new Error('Each image must be 8 MB or smaller.');
+    }
+    const { put } = await loadBlobClient();
+    const done = [];
+    try {
+      for (const f of files) {
+        const t = await api('/media/upload-token', { method: 'POST', body: { filename: f.name, contentType: f.type, size: f.size } });
+        await put(t.pathname, f, { access: 'public', token: t.token, contentType: f.type });
+        done.push(await api('/media/complete', { method: 'POST', body: { pathname: t.pathname } }));
+      }
+    } catch (e) {
+      state.media = null;
+      if (done.length) e.message = `${done.length} of ${files.length} uploaded. ${e.message}`;
+      throw e;
+    }
+    return done;
+  }
+
   async function uploadFiles(fileList) {
     const files = [...fileList];
     if (!files.length) return [];
-    const form = new FormData();
-    files.forEach((f) => form.append('files', f));
-    const res = await api('/media', { method: 'POST', form });
+    let res;
+    if (state.mediaMode === 'blob') res = await uploadToBlob(files);
+    else {
+      const form = new FormData();
+      files.forEach((f) => form.append('files', f));
+      res = await api('/media', { method: 'POST', form });
+    }
     toast(`${res.length} image${res.length === 1 ? '' : 's'} uploaded`);
     state.media = null;
     return res;
@@ -695,14 +743,14 @@
   }
 
   function mediaTile(m, { pick, selected, onDelete } = {}) {
-    const img = el('div', { class: `media__img${/logo/i.test(m.name) ? ' is-logo' : ''}`, style: `background-image:url("/${m.path.replace(/"/g, '')}")` }, el('span', { class: `pill pill--plain ${m.removable ? 'pill--info' : 'pill--off'}`, text: m.removable ? 'Uploaded' : 'Built-in' }));
+    const img = el('div', { class: `media__img${/logo/i.test(m.name) ? ' is-logo' : ''}`, style: `background-image:url("${imgUrl(m.path)}")` }, el('span', { class: `pill pill--plain ${m.removable ? 'pill--info' : 'pill--off'}`, text: m.removable ? 'Uploaded' : 'Built-in' }));
     const tile = el('div', { class: `media${pick ? ' is-pickable' : ''}${selected ? ' is-selected' : ''}`, title: m.path }, img,
       el('div', { class: 'media__meta' }, el('b', { text: m.name }), el('span', { text: fmtSize(m.size) })));
     if (pick) { tile.tabIndex = 0; tile.addEventListener('click', () => pick(m.path)); tile.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(m.path); }); }
     else {
       tile.append(el('div', { class: 'media__tools' },
         el('button', { class: 'btn btn--sm', onclick: () => { navigator.clipboard?.writeText(m.path); toast('Path copied'); } }, icon('copy'), 'Copy path'),
-        el('a', { class: 'btn btn--sm btn--icon', href: '/' + m.path, target: '_blank', rel: 'noopener', title: 'Open', 'aria-label': 'Open image' }, icon('external')),
+        el('a', { class: 'btn btn--sm btn--icon', href: imgUrl(m.path), target: '_blank', rel: 'noopener', title: 'Open', 'aria-label': 'Open image' }, icon('external')),
         m.removable ? el('button', { class: 'btn btn--sm btn--icon btn--danger', title: 'Delete', 'aria-label': 'Delete image', onclick: () => onDelete(m) }, icon('trash')) : null));
     }
     return tile;
@@ -799,7 +847,7 @@
   async function boot() {
     try {
       const s = await api('/session');
-      state.user = s.user; state.configured = s.configured; state.configError = s.configError;
+      state.user = s.user; state.configured = s.configured; state.configError = s.configError; state.mediaMode = s.media || 'disk';
       if (!state.user) return renderAuth();
       state.schema = await api('/schema');
       state.sections = state.schema.groups.flatMap((g) => g.sections);

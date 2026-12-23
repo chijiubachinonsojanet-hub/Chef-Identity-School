@@ -19,3 +19,7 @@ node_modules/
 
 # Runtime data: content edits, uploads, user accounts (password hashes), sessions secret, audit log
 data/
+!.env.example
+
+# Vercel CLI
+.vercel/

@@ -6,15 +6,23 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "build:admin": "node scripts/build-admin.js",
+    "migrate": "node scripts/migrate.js",
+    "test": "node test/run.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "@vercel/blob": "^3.0.1",
     "bcryptjs": "^2.4.3",
     "ejs": "^3.1.10",
     "express": "^4.21.2",
     "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
